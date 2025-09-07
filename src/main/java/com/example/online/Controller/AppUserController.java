@@ -5,6 +5,8 @@ import com.example.online.Service.AppUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/users")
 public class AppUserController {
@@ -27,5 +29,9 @@ public class AppUserController {
         return ResponseEntity.ok(appUserService.rejectUser(id));
     }
 
+    @GetMapping
+    public ResponseEntity<List<AppUser>> getAllUsers() {
+        return ResponseEntity.ok(appUserService.getAllUser());
+    }
 
 }
